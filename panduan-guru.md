@@ -19,6 +19,6 @@ Panduan singkat ini membantu guru dan orang tua menggunakan game **EcoSchool Que
 ## 💡 Ide Aktivitas di Kelas (20–35 Menit)
 
 1. **Pemanasan (5 menit):** Buka game bersama di proyektor. Ajak siswa membaca sekilas **Buku Saku Eco** sambil tanya jawab ringan.
-2. **Misi Bermain (15 menit):** Siswa bermain mandiri atau berkelompok kecil (2–3 anak per perangkat) untuk menyelesaikan **4 Zona** dan mengejar **Eco-Meter 100%**.
-3. **Refleksi Nyata (10 menit):** Minta setiap siswa menyebutkan **1 aksi nyata** yang akan dilakukan hari ini di sekolah (mis. mematikan keran setelah cuci tangan, memilah sampah, atau antre tertib di kantin).
-4. **Apresiasi (5 menit):** Siswa dapat mencetak **Sertifikat Pahlawan Sekolah Hijau** setelah mengalahkan Monster Sampah di **Festival Sekolah Hijau**.
+2. **Misi Bermain (15 menit):** Siswa bermain mandiri atau berkelompok kecil (2–3 anak per perangkat) untuk menyelesaikan **Zona 1–4** sambil diiringi **musik lagu anak ceria** dan mengejar **Eco-Meter 100%**.
+3. **Evaluasi Resmi Level 5 (10 menit):** Ajak siswa masuk ke **🎓 Akademi Evaluasi Kelas IV** (10 soal sesuai kisi-kisi di [`evaluasi-kelas-4.md`](./evaluasi-kelas-4.md)). Game menghitung **Nilai Resmi (0–100)** secara otomatis berdasarkan percobaan pertama per soal (10 × 10 poin) lengkap dengan rekap per indikator.
+4. **Refleksi & Apresiasi (5 menit):** Minta setiap siswa menyebutkan **1 aksi nyata** di sekolah dan mencetak **Sertifikat & Laporan Evaluasi**.
