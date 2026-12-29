@@ -87,7 +87,213 @@ window.ECO_CONTENT = {
       emoji: "🌈",
       name: "Bumi Berkilau",
       desc: "Capai Kebersihan Sekolah 100%"
+    },
+    {
+      id: "eval4",
+      emoji: "🎓",
+      name: "Juara Evaluasi IV",
+      desc: "Selesaikan Level 5 Akademi Bintang (10 Soal)"
+    },
+    {
+      id: "perfect100",
+      emoji: "💯",
+      name: "Nilai Sempurna 100",
+      desc: "Raih nilai 100 pada Level 5 Evaluasi"
     }
+  ],
+
+  // ================= LEVEL 5: AKADEMI EVALUASI KELAS IV (10 SOAL RESMI) =================
+  // Tema: Pelestarian Alam: Lingkungan Hijau dan Kearifan Lokal
+  // Subtema: Menjaga Kebersihan Lingkungan Sekolah dan Tanggung Jawab Warga Sekolah
+  evaluasiKelas4: [
+    {
+      no: 1,
+      mapel: "IPAS",
+      indicator: 1,
+      topic: "Cara menjaga kebersihan lingkungan sekolah",
+      level: "C2",
+      emoji: "🍬🏫🧹",
+      q: "Saat jam istirahat, beberapa bungkus makanan terlihat berserakan di halaman sekolah. Tindakan yang sebaiknya dilakukan adalah ....",
+      choices: [
+        "Membiarkannya karena halaman dibersihkan petugas sekolah",
+        "Menendang sampah ke sudut halaman",
+        "Mengambil sampah dan membuangnya ke tempat sampah yang sesuai",
+        "Menunggu sampai ada teman yang membersihkannya"
+      ],
+      answer: 2,
+      hint: "Ingat, halaman sekolah yang bersih adalah tanggung jawab bersama saat itu juga!",
+      explain: "Mengambil sampah dan membuangnya ke tempat sampah sesuai jenisnya adalah tindakan tepat untuk menjaga kebersihan halaman sekolah."
+    },
+    {
+      no: 2,
+      mapel: "IPAS",
+      indicator: 1,
+      topic: "Cara menjaga kebersihan lingkungan sekolah",
+      level: "C2",
+      emoji: "🧹🪑✨",
+      q: "Kelas IV akan melaksanakan piket. Kegiatan yang paling tepat untuk menjaga kebersihan kelas adalah ....",
+      choices: [
+        "Menyapu lantai, merapikan meja, dan membuang sampah pada tempatnya",
+        "Menyimpan sampah di bawah meja agar tidak terlihat",
+        "Menyiram lantai sebanyak-banyaknya hingga becek",
+        "Hanya membersihkan meja sendiri dan membiarkan bagian lain kotor"
+      ],
+      answer: 0,
+      hint: "Pilih kegiatan piket yang benar-benar membuat seluruh kelas bersih dan aman!",
+      explain: "Menyapu lantai, merapikan meja, serta membuang sampah pada tempatnya membuat kelas bersih, rapi, dan nyaman."
+    },
+    {
+      no: 3,
+      mapel: "IPAS",
+      indicator: 2,
+      topic: "Manfaat menjaga kebersihan lingkungan sekolah",
+      level: "C2",
+      emoji: "🌿😊📚",
+      q: "Lingkungan sekolah yang bersih membuat peserta didik lebih nyaman saat belajar. Manfaat lain dari lingkungan yang bersih adalah ....",
+      choices: [
+        "Membuat sampah semakin menumpuk",
+        "Mengurangi risiko gangguan kesehatan akibat lingkungan kotor",
+        "Membuat tanaman tidak perlu dirawat",
+        "Menyebabkan kegiatan belajar terganggu"
+      ],
+      answer: 1,
+      hint: "Lingkungan yang kotor bisa jadi sarang kuman dan nyamuk!",
+      explain: "Lingkungan bersih menghindarkan warga sekolah dari kuman, nyamuk, dan bau tidak sedap sehingga kesehatan tetap terjaga."
+    },
+    {
+      no: 4,
+      mapel: "IPAS",
+      indicator: 2,
+      topic: "Manfaat menjaga kebersihan lingkungan sekolah",
+      level: "C2",
+      emoji: "🌧️🚰⚠️",
+      q: "Selokan di dekat kelas dipenuhi sampah sehingga air tidak mengalir dengan lancar. Jika dibiarkan, keadaan tersebut dapat ....",
+      choices: [
+        "Membuat lingkungan semakin sehat",
+        "Menjadikan halaman lebih nyaman",
+        "Membuat tanaman tumbuh tanpa dirawat",
+        "Menimbulkan genangan dan mengganggu kebersihan lingkungan"
+      ],
+      answer: 3,
+      hint: "Apa yang terjadi saat air hujan tidak bisa mengalir di selokan?",
+      explain: "Sampah yang menyumbat selokan menyebabkan air menggenang, bau, licin, bahkan bisa menjadi sarang nyamuk."
+    },
+    {
+      no: 5,
+      mapel: "Pendidikan Pancasila",
+      indicator: 3,
+      topic: "Hak dan kewajiban warga sekolah",
+      level: "C2",
+      emoji: "🏫✨🙋",
+      q: "Contoh hak seorang peserta didik sebagai warga sekolah yang berkaitan dengan kebersihan adalah ....",
+      choices: [
+        "Mendapatkan lingkungan sekolah yang bersih dan nyaman",
+        "Membuang sampah sembarangan",
+        "Meminta teman selalu mengerjakan piket",
+        "Merusak tanaman di taman sekolah"
+      ],
+      answer: 0,
+      hint: "Hak adalah sesuatu yang layak kita TERIMA atau nikmati di sekolah!",
+      explain: "Hak siswa adalah mendapatkan lingkungan belajar yang bersih, sehat, dan nyaman."
+    },
+    {
+      no: 6,
+      mapel: "Pendidikan Pancasila",
+      indicator: 3,
+      topic: "Hak dan kewajiban warga sekolah",
+      level: "C2",
+      emoji: "📋🧹🪣",
+      q: "Berikut ini yang termasuk kewajiban warga sekolah dalam menjaga kebersihan adalah ....",
+      choices: [
+        "Menggunakan kelas tanpa menjaga kebersihannya",
+        "Memperoleh ruang kelas yang nyaman",
+        "Melaksanakan piket dan membuang sampah pada tempatnya",
+        "Meminta orang lain membersihkan sampah yang dibuatnya"
+      ],
+      answer: 2,
+      hint: "Kewajiban adalah sesuatu yang harus kita LAKUKAN dengan baik!",
+      explain: "Melaksanakan piket dan membuang sampah pada tempatnya adalah kewajiban setiap warga sekolah."
+    },
+    {
+      no: 7,
+      mapel: "Pendidikan Pancasila",
+      indicator: 4,
+      topic: "Tanggung jawab menjaga kebersihan sekolah",
+      level: "C3",
+      emoji: "🍱📦👀",
+      q: "Setelah makan bekal, Riko melihat sampah bungkus makanan miliknya tertinggal di bawah meja. Sikap bertanggung jawab yang seharusnya dilakukan Riko adalah ....",
+      choices: [
+        "Meninggalkannya karena tidak ada yang melihat",
+        "Mengambil sampah tersebut dan membuangnya ke tempat sampah",
+        "Menyuruh teman membuangnya tanpa alasan",
+        "Memindahkannya ke bawah meja teman"
+      ],
+      answer: 1,
+      hint: "Anak jujur dan bertanggung jawab berani membereskan sampah miliknya sendiri!",
+      explain: "Tanggung jawab berarti membersihkan sampah sendiri meskipun tidak ada guru atau teman yang melihat."
+    },
+    {
+      no: 8,
+      mapel: "Pendidikan Pancasila",
+      indicator: 4,
+      topic: "Tanggung jawab menjaga kebersihan sekolah",
+      level: "C3",
+      emoji: "🤝🧹👥",
+      q: "Hari ini kelompok Sari mendapat jadwal piket. Salah satu anggota kelompok tidak hadir. Tindakan yang menunjukkan tanggung jawab adalah ....",
+      choices: [
+        "Membatalkan piket karena anggota tidak lengkap",
+        "Meninggalkan kelas dalam keadaan kotor",
+        "Menyalahkan teman yang tidak hadir",
+        "Membagi tugas kembali dan menyelesaikan piket bersama anggota yang hadir"
+      ],
+      answer: 3,
+      hint: "Kerja tim yang hebat saling membantu agar tugas tetap selesai!",
+      explain: "Membagi ulang tugas dan menyelesaikan piket bersama menunjukkan tanggung jawab dan kekompakan tim."
+    },
+    {
+      no: 9,
+      mapel: "IPAS & Pancasila",
+      indicator: 5,
+      topic: "Kerja sama dan gotong royong menjaga lingkungan",
+      level: "C3",
+      emoji: "🍂♻️🤝",
+      q: "Setelah hujan, halaman sekolah dipenuhi daun kering dan beberapa sampah. Cara terbaik untuk mengatasi keadaan tersebut adalah ....",
+      choices: [
+        "Bekerja sama menyapu halaman dan memilah sampah sesuai jenisnya",
+        "Membakar semua sampah di dekat ruang kelas",
+        "Menyembunyikan sampah di balik tanaman",
+        "Membiarkan halaman sampai petugas datang"
+      ],
+      answer: 0,
+      hint: "Gabungkan gotong royong (Pancasila) dan memilah sampah (IPAS)!",
+      explain: "Bekerja sama menyapu dan memilah sampah jauh lebih cepat, sehat, dan bebas asap dibanding membakar sampah."
+    },
+    {
+      no: 10,
+      mapel: "IPAS & Pancasila",
+      indicator: 5,
+      topic: "Kerja sama dan gotong royong menjaga lingkungan",
+      level: "C3",
+      emoji: "📅🌱💬",
+      q: "Kelas IV ingin membuat lingkungan sekolah lebih bersih secara berkelanjutan. Kegiatan yang paling tepat dilakukan bersama adalah ....",
+      choices: [
+        "Mengadakan lomba membuang sampah sejauh mungkin",
+        "Membersihkan kelas hanya ketika akan dinilai",
+        "Membuat jadwal piket, merawat tanaman, dan saling mengingatkan untuk menjaga kebersihan",
+        "Menyerahkan seluruh tugas kebersihan kepada penjaga sekolah"
+      ],
+      answer: 2,
+      hint: "Cari kebiasaan baik yang terus dilakukan setiap hari bersama-sama!",
+      explain: "Jadwal piket rutin, merawat tanaman, dan saling mengingatkan menjaga kebersihan sekolah secara berkelanjutan."
+    }
+  ],
+
+  evaluasiIndicators: [
+    { id: 1, mapel: "IPAS", name: "Cara Menjaga Kebersihan", level: "C2", bobot: 20 },
+    { id: 2, mapel: "IPAS", name: "Manfaat Lingkungan Bersih", level: "C2", bobot: 20 },
+    { id: 3, mapel: "Pancasila", name: "Hak & Kewajiban Warga Sekolah", level: "C2", bobot: 20 },
+    { id: 4, mapel: "Pancasila", name: "Tanggung Jawab Kebersihan", level: "C3", bobot: 20 },
+    { id: 5, mapel: "IPAS & Pancasila", name: "Kerja Sama & Gotong Royong", level: "C3", bobot: 20 }
   ],
 
   // ================= ZONA 1: BANK SAMPAH AJAIB (IPAS) =================
@@ -375,5 +581,11 @@ window.ECO_CONTENT = {
       title: "Jujur & Disiplin",
       text: "Mengantre tertib, datang tepat waktu, dan mengembalikan barang teman yang hilang membuat semua orang nyaman!"
     }
+  ],
+
+  guideSongs: [
+    { id: "ceria", name: "Taman Ceria", mood: "Lagu pagi sekolah yang ringan & riang!" },
+    { id: "petualang", name: "Petualang Hijau", mood: "Irama lincah buat jalan-jalan di halaman!" },
+    { id: "pelangi", name: "Pesta Pelangi", mood: "Musik semangat untuk Level 5 & Arena Bos!" }
   ]
 };
