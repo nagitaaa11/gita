@@ -17,15 +17,18 @@
     streak: 0,
     maxStreak: 0,
     muted: false,
+    musicOn: true,
+    songIdx: 0,
     collectedTrash: [],
-    completedZones: { z1: false, z2: false, z3: false, z4: false },
+    completedZones: { z1: false, z2: false, z3: false, z4: false, z5: false },
     badges: [],
-    zoneScores: { z1: 0, z2: 0, z3: 0, z4: 0 }
+    zoneScores: { z1: 0, z2: 0, z3: 0, z4: 0, z5: 0 },
+    bestEvalScore: 0
   });
 
   let state = loadState();
   let inWorld = false;
-  let activeModal = null; // null | 'z1' | 'z2' | 'z3' | 'z4' | 'guide' | 'badges'
+  let activeModal = null; // null | 'z1' | 'z2' | 'z3' | 'z4' | 'z5' | 'guide' | 'badges'
   let zoneKeyHandler = null;
   let toastTimer = null;
 
@@ -47,15 +50,15 @@
   let sparkles = [];
   let nearbyZone = null;
 
-  // 4 Interactive Zones on the Schoolyard Map
+  // 5 Interactive Zones on the Schoolyard Map
   const ZONES = [
     {
       id: "z1",
       title: "Bank Sampah Ajaib",
-      sub: "IPAS • Pilah 3R",
+      sub: "Lv.1 • IPAS 3R",
       emoji: "♻️",
       npc: "🤖 EcoBot",
-      x: 0.20,
+      x: 0.19,
       y: 0.44,
       color: "#16a34a",
       glow: "#4ade80"
@@ -63,21 +66,21 @@
     {
       id: "z2",
       title: "Taman & Energi Hijau",
-      sub: "IPAS • Alam & Hemat",
+      sub: "Lv.2 • Alam & Hemat",
       emoji: "🌿",
       npc: "🧑‍🌾 Pak Kebun",
-      x: 0.22,
-      y: 0.76,
+      x: 0.19,
+      y: 0.75,
       color: "#0d9488",
       glow: "#2dd4bf"
     },
     {
       id: "z3",
       title: "Koridor Tata Tertib",
-      sub: "PKn • Pancasila",
+      sub: "Lv.3 • Pancasila",
       emoji: "🚦",
       npc: "👩‍🏫 Bu Maya",
-      x: 0.80,
+      x: 0.81,
       y: 0.44,
       color: "#0284c7",
       glow: "#38bdf8"
@@ -85,23 +88,34 @@
     {
       id: "z4",
       title: "Festival Sekolah Hijau",
-      sub: "Bos IPAS + PKn",
+      sub: "Lv.4 • Arena Bos",
       emoji: "⚡",
       npc: "👾 Monster Sampah",
-      x: 0.78,
-      y: 0.76,
+      x: 0.81,
+      y: 0.75,
       color: "#7c3aed",
       glow: "#c084fc"
+    },
+    {
+      id: "z5",
+      title: "Akademi Evaluasi IV",
+      sub: "Lv.5 • 10 Soal Resmi",
+      emoji: "🎓",
+      npc: "🦉 Prof. Hijau",
+      x: 0.50,
+      y: 0.76,
+      color: "#ea580c",
+      glow: "#fbbf24"
     }
   ];
 
   // Collectible trash lying around the schoolyard at the start
   const WORLD_TRASH = [
-    { id: "t1", x: 0.36, y: 0.56, emoji: "🥤", name: "Gelas Plastik" },
-    { id: "t2", x: 0.62, y: 0.52, emoji: "📄", name: "Kertas Bekas" },
-    { id: "t3", x: 0.46, y: 0.74, emoji: "🍌", name: "Kulit Pisang" },
-    { id: "t4", x: 0.63, y: 0.79, emoji: "🥫", name: "Kaleng Bekas" },
-    { id: "t5", x: 0.35, y: 0.40, emoji: "🍂", name: "Daun Kering" }
+    { id: "t1", x: 0.35, y: 0.55, emoji: "🥤", name: "Gelas Plastik" },
+    { id: "t2", x: 0.65, y: 0.55, emoji: "📄", name: "Kertas Bekas" },
+    { id: "t3", x: 0.35, y: 0.74, emoji: "🍌", name: "Kulit Pisang" },
+    { id: "t4", x: 0.65, y: 0.74, emoji: "🥫", name: "Kaleng Bekas" },
+    { id: "t5", x: 0.36, y: 0.39, emoji: "🍂", name: "Daun Kering" }
   ];
 
   // Ambient butterflies & clouds
@@ -183,6 +197,153 @@
     }
   };
 
+  // ================= CHEERFUL KIDS MUSIC ENGINE (Web Audio API) =================
+  const NOTE_HZ = {
+    C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, B3: 246.94,
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+  };
+
+  // 3 playful, bouncy children's melodies (original compositions, zero external audio!)
+  const SONGS = [
+    {
+      id: "ceria",
+      title: "Taman Ceria",
+      bpm: 126,
+      lead: [
+        "C5", "E5", "G5", "E5", "A5", "G5", "E5", null,
+        "F5", "A5", "G5", "F5", "E5", "D5", "C5", null,
+        "G4", "C5", "E5", "D5", "F5", "A5", "G5", null,
+        "E5", "D5", "C5", "D5", "E5", "G5", "C5", null
+      ],
+      bass: [
+        "C3", null, "G3", null, "A3", null, "E3", null,
+        "F3", null, "C3", null, "G3", null, "C3", null,
+        "C3", null, "G3", null, "F3", null, "G3", null,
+        "C3", null, "F3", null, "G3", null, "C3", null
+      ]
+    },
+    {
+      id: "petualang",
+      title: "Petualang Hijau",
+      bpm: 134,
+      lead: [
+        "G4", "B4", "D5", "G5", "E5", "D5", "B4", "D5",
+        "C5", "E5", "G5", "E5", "D5", "B4", "A4", null,
+        "G4", "A4", "B4", "C5", "D5", "G5", "E5", null,
+        "D5", "C5", "B4", "A4", "G4", "D5", "G4", null
+      ],
+      bass: [
+        "G3", null, "D3", null, "G3", null, "D3", null,
+        "C3", null, "G3", null, "D3", null, "A3", null,
+        "G3", null, "E3", null, "C3", null, "D3", null,
+        "D3", null, "G3", null, "D3", null, "G3", null
+      ]
+    },
+    {
+      id: "pelangi",
+      title: "Pesta Pelangi",
+      bpm: 140,
+      lead: [
+        "F4", "A4", "C5", "F5", "E5", "D5", "C5", null,
+        "Bb4", "D5", "F5", "D5", "C5", "A4", "G4", null,
+        "F4", "A4", "C5", "D5", "E5", "F5", "G5", "A5",
+        "G5", "F5", "E5", "D5", "C5", "G4", "F4", null
+      ],
+      bass: [
+        "F3", null, "C3", null, "F3", null, "A3", null,
+        "Bb3", null, "F3", null, "C3", null, "G3", null,
+        "F3", null, "C3", null, "Bb3", null, "C3", null,
+        "C3", null, "G3", null, "C3", null, "F3", null
+      ]
+    }
+  ];
+
+  let musicTimer = null;
+  let musicStep = 0;
+  let overrideSongIdx = null; // temporarily swap to Pesta Pelangi for Level 4/5
+
+  function playMusicNote(freq, dur, type, vol) {
+    if (!audioCtx || state.muted || !state.musicOn) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.0008, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function playWoodTick() {
+    if (!audioCtx || state.muted || !state.musicOn) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(1100, now);
+    osc.frequency.exponentialRampToValueAtTime(420, now + 0.03);
+    g.gain.setValueAtTime(0.016, now);
+    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.035);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+  }
+
+  function currentSong() {
+    const idx = overrideSongIdx !== null ? overrideSongIdx : (state.songIdx % SONGS.length);
+    return SONGS[idx];
+  }
+
+  function stopMusicLoop() {
+    if (musicTimer) {
+      clearInterval(musicTimer);
+      musicTimer = null;
+    }
+  }
+
+  function startMusicLoop() {
+    stopMusicLoop();
+    if (!state.musicOn || state.muted) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const song = currentSong();
+    const stepMs = Math.round((60 / song.bpm / 2) * 1000);
+    musicTimer = setInterval(() => {
+      if (!state.musicOn || state.muted || !audioCtx || audioCtx.state !== "running") return;
+      const i = musicStep % song.lead.length;
+      const ln = song.lead[i];
+      const bn = song.bass[i];
+      if (ln && NOTE_HZ[ln]) {
+        // Warm marimba/glockenspiel combo
+        playMusicNote(NOTE_HZ[ln], stepMs * 0.00145, "triangle", 0.045);
+        playMusicNote(NOTE_HZ[ln] * 2, stepMs * 0.00065, "sine", 0.012);
+      }
+      if (bn && NOTE_HZ[bn]) {
+        playMusicNote(NOTE_HZ[bn], stepMs * 0.0018, "sine", 0.038);
+      }
+      if (i % 2 === 1) playWoodTick();
+      musicStep++;
+    }, stepMs);
+  }
+
+  function updateMusicUI() {
+    const btn = document.getElementById("btnMusic");
+    const icon = document.getElementById("musicIcon");
+    const title = document.getElementById("musicTitle");
+    if (!btn || !icon || !title) return;
+    const active = state.musicOn && !state.muted;
+    btn.classList.toggle("playing", active);
+    btn.classList.toggle("muted", !active);
+    icon.textContent = active ? "🎵" : "🔕";
+    title.textContent = currentSong().title;
+  }
+
   // ================= CONFETTI =================
   let confettiParticles = [];
   function fireConfetti(count = 70) {
@@ -254,8 +415,8 @@
 
   function getEcoPercent() {
     const trashScore = state.collectedTrash.length * 4; // max 20
-    const zoneCount = ["z1", "z2", "z3", "z4"].filter((id) => state.completedZones[id]).length;
-    return Math.min(100, trashScore + zoneCount * 20);
+    const zoneCount = ["z1", "z2", "z3", "z4", "z5"].filter((id) => state.completedZones[id]).length;
+    return Math.min(100, trashScore + zoneCount * 16);
   }
 
   function getLevel() {
@@ -312,16 +473,17 @@
 
     if (eco >= 100) {
       unlockBadge("eco100");
-      worldHint.innerHTML = "🌈 <b>HEBAT 100%!</b> Sekolah Hijau Berkilau! Main lagi atau cetak sertifikatmu di Festival Bos!";
+      worldHint.innerHTML = "🌈 <b>HEBAT 100%!</b> Semua 5 Zona Hijau Berkilau! Main lagi atau cetak rapormu di Akademi Evaluasi!";
     }
 
-    ["z1", "z2", "z3", "z4"].forEach((id) => {
+    ["z1", "z2", "z3", "z4", "z5"].forEach((id) => {
       const chip = document.querySelector(`.zone-chip[data-zone="${id}"]`);
       const mark = document.getElementById(`mark-${id}`);
       if (!chip || !mark) return;
       chip.classList.toggle("done", !!state.completedZones[id]);
       mark.textContent = state.completedZones[id] ? "✅" : "";
     });
+    updateMusicUI();
   }
 
   // ================= UTILITY =================
@@ -385,8 +547,9 @@
       inWorld = true;
       resizeCanvases();
       updateHUD();
+      startMusicLoop();
       fireConfetti(35);
-      showToast(`Selamat datang di Sekolah Hijau, ${state.playerName}!`);
+      showToast(`🎵 Selamat datang, ${state.playerName}! Lagu: ${currentSong().title}`);
     });
 
     document.getElementById("openGuideTitleBtn").addEventListener("click", () => {
@@ -483,11 +646,41 @@
   });
 
   // HUD Buttons
+  document.getElementById("btnMusic").addEventListener("click", () => {
+    ensureAudio();
+    state.musicOn = !state.musicOn;
+    if (state.musicOn && state.muted) state.muted = false;
+    saveState();
+    if (state.musicOn) {
+      startMusicLoop();
+      sfx.click();
+      showToast(`🎵 Musik Aktif: ${currentSong().title}`);
+    } else {
+      stopMusicLoop();
+      showToast("🔕 Musik latar dijeda");
+    }
+    updateHUD();
+  });
+  document.getElementById("btnNextSong").addEventListener("click", () => {
+    ensureAudio();
+    overrideSongIdx = null;
+    state.songIdx = (state.songIdx + 1) % SONGS.length;
+    state.musicOn = true;
+    if (state.muted) state.muted = false;
+    saveState();
+    musicStep = 0;
+    startMusicLoop();
+    sfx.pickup();
+    updateHUD();
+    showToast(`🎶 Ganti Lagu: ${currentSong().title}`);
+  });
   document.getElementById("btnGuide").addEventListener("click", () => { sfx.click(); openGuideModal(); });
   document.getElementById("btnBadges").addEventListener("click", () => { sfx.click(); openBadgesModal(); });
   document.getElementById("btnSound").addEventListener("click", () => {
     state.muted = !state.muted;
     saveState();
+    if (state.muted) stopMusicLoop();
+    else if (state.musicOn) startMusicLoop();
     updateHUD();
     if (!state.muted) sfx.click();
   });
@@ -765,7 +958,7 @@
     ctx.restore();
 
     // Central Schoolyard Plaza Circle
-    const cx = W * 0.5, cy = H * 0.59;
+    const cx = W * 0.5, cy = H * 0.54;
     const plazaR = Math.max(36, Math.min(W, H) * 0.075);
     ctx.beginPath();
     ctx.fillStyle = "#fde68a";
@@ -889,10 +1082,10 @@
   function drawPaths(W, H) {
     ctx.beginPath();
     ctx.moveTo(W * 0.5, H * 0.34);
-    ctx.lineTo(W * 0.5, H * 0.59);
+    ctx.lineTo(W * 0.5, H * 0.54);
     ZONES.forEach((z) => {
-      ctx.moveTo(W * 0.5, H * 0.59);
-      ctx.quadraticCurveTo((W * 0.5 + z.x * W) / 2, H * 0.59, z.x * W, z.y * H);
+      ctx.moveTo(W * 0.5, H * 0.54);
+      ctx.quadraticCurveTo((W * 0.5 + z.x * W) / 2, H * 0.54, z.x * W, z.y * H);
     });
     ctx.stroke();
   }
@@ -1136,6 +1329,10 @@
     modalOverlay.classList.add("hidden");
     activeModal = null;
     zoneKeyHandler = null;
+    if (overrideSongIdx !== null) {
+      overrideSongIdx = null;
+      if (state.musicOn && !state.muted) startMusicLoop();
+    }
     updateHUD();
   }
 
@@ -1157,10 +1354,16 @@
   function openZone(zoneId) {
     activeModal = zoneId;
     zoneKeyHandler = null;
+    if (zoneId === "z4" || zoneId === "z5") {
+      overrideSongIdx = 2; // Pesta Pelangi for Boss & Level 5!
+      if (state.musicOn && !state.muted) startMusicLoop();
+      updateMusicUI();
+    }
     if (zoneId === "z1") runZone1();
     else if (zoneId === "z2") runZone2();
     else if (zoneId === "z3") runZone3();
     else if (zoneId === "z4") runZone4();
+    else if (zoneId === "z5") runZone5();
   }
 
   // ================= ZONA 1: BANK SAMPAH AJAIB (Sort Arcade + IPAS Quiz) =================
@@ -1509,6 +1712,268 @@
     renderBoss();
   }
 
+  // ================= LEVEL 5: AKADEMI EVALUASI KELAS IV (10 SOAL RESMI) =================
+  function runZone5() {
+    const questions = C.evaluasiKelas4.slice(); // keep official numbering 1–10!
+    let idx = 0;
+    let firstTryScore = 0; // Official rubric: 10 points per question answered right on first try (max 100)
+    let combo = 0;
+    let fiftyLeft = 2;
+    let hintLeft = 2;
+    const results = []; // { q, firstRight }
+
+    function renderStep() {
+      const q = questions[idx];
+      const letters = ["A", "B", "C", "D"];
+      let attemptedWrong = false;
+      let removedSet = new Set();
+
+      const dotsHtml = questions
+        .map((item, i) => {
+          let cls = "";
+          if (i < results.length) cls = results[i].firstRight ? "right" : "retry";
+          else if (i === idx) cls = "current";
+          return `<div class="eval-dot ${cls}">${item.no}</div>`;
+        })
+        .join("");
+
+      openModal(`
+        ${modalHeader("z5", "🎓", "Level 5 • Akademi Evaluasi Kelas IV", "Pelestarian Alam & Tanggung Jawab Warga Sekolah (10 Soal • Nilai Maks 100)")}
+        <div class="modal-body">
+          <div class="npc-banner">
+            <div class="npc-avatar">🦉</div>
+            <div class="npc-text">
+              <strong>Prof. Hijau • Dewan Juri Akademi Bintang</strong>
+              <p>Jawab <b>10 tantangan resmi</b> untuk meraih nilai <b>100</b>! Gunakan alat bantu <b>50:50</b> atau <b>Petunjuk</b> jika butuh bantuan.</p>
+            </div>
+          </div>
+
+          <div class="eval-dots">${dotsHtml}</div>
+
+          <div class="eval-toolbar">
+            <span class="streak-badge ${combo >= 2 ? "hot" : ""}">
+              ${combo >= 2 ? `🔥 Combo x${combo}!` : `⭐ Nilai Resmi: ${firstTryScore}/100`}
+            </span>
+            <div class="powerup-group">
+              <button id="btnFifty" class="power-btn p50" ${fiftyLeft <= 0 ? "disabled" : ""}>✂️ 50:50 (${fiftyLeft})</button>
+              <button id="btnHint" class="power-btn phint" ${hintLeft <= 0 ? "disabled" : ""}>💡 Petunjuk (${hintLeft})</button>
+            </div>
+          </div>
+
+          <div class="quiz-stage">
+            <div class="scenario-scene">
+              <div>
+                <span class="scene-tag ${q.mapel.includes("IPAS") && !q.mapel.includes("Pancasila") ? "ipas" : ""}">${q.mapel} • Soal ${q.no}/10</span>
+                <span class="cog-badge ${q.level === "C3" ? "c3" : "c2"}">${q.level === "C3" ? "🔥 C3 • Penerapan" : "✨ C2 • Pemahaman"}</span>
+              </div>
+              <div class="scene-emoji">${q.emoji}</div>
+              <h3 class="scene-question">${q.no}. ${q.q}</h3>
+              <div style="font-size:0.78rem;font-weight:800;color:#64748b;">Topik: ${q.topic} (Bobot 10 poin)</div>
+            </div>
+
+            <div class="choices-grid single">
+              ${q.choices
+                .map(
+                  (c, i) => `
+                  <button class="choice-btn" data-idx="${i}">
+                    <span class="choice-letter">${letters[i]}</span>
+                    <span>${c}</span>
+                  </button>`
+                )
+                .join("")}
+            </div>
+
+            <div id="evalHintBox"></div>
+            <div id="evalFeedback"></div>
+            <div id="evalNextWrap" style="text-align:center;margin-top:12px;"></div>
+          </div>
+        </div>
+      `);
+
+      let solved = false;
+      const hintBox = document.getElementById("evalHintBox");
+      const fb = document.getElementById("evalFeedback");
+      const nextWrap = document.getElementById("evalNextWrap");
+      const fiftyBtn = document.getElementById("btnFifty");
+      const hintBtn = document.getElementById("btnHint");
+
+      if (fiftyBtn) {
+        fiftyBtn.addEventListener("click", () => {
+          if (solved || fiftyLeft <= 0) return;
+          const wrongIndices = q.choices
+            .map((_, i) => i)
+            .filter((i) => i !== q.answer && !removedSet.has(i));
+          const toHide = shuffle(wrongIndices).slice(0, 2);
+          toHide.forEach((i) => {
+            removedSet.add(i);
+            const btn = modalCard.querySelector(`.choice-btn[data-idx="${i}"]`);
+            if (btn) {
+              btn.disabled = true;
+              btn.style.opacity = "0.35";
+            }
+          });
+          fiftyLeft--;
+          fiftyBtn.textContent = `✂️ 50:50 (${fiftyLeft})`;
+          if (fiftyLeft <= 0) fiftyBtn.disabled = true;
+          sfx.click();
+        });
+      }
+
+      if (hintBtn) {
+        hintBtn.addEventListener("click", () => {
+          if (solved || hintLeft <= 0) return;
+          hintLeft--;
+          hintBtn.textContent = `💡 Petunjuk (${hintLeft})`;
+          hintBtn.disabled = true;
+          sfx.click();
+          hintBox.innerHTML = `<div class="feedback-box info">💡 <b>Petunjuk Prof. Hijau:</b> ${q.hint}</div>`;
+        });
+      }
+
+      modalCard.querySelectorAll(".choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (solved) return;
+          const pick = Number(btn.dataset.idx);
+          if (pick === q.answer) {
+            solved = true;
+            btn.classList.add("correct");
+            modalCard.querySelectorAll(".choice-btn").forEach((b) => (b.disabled = true));
+            if (fiftyBtn) fiftyBtn.disabled = true;
+            if (hintBtn) hintBtn.disabled = true;
+
+            const isFirstRight = !attemptedWrong;
+            results.push({ q, firstRight: isFirstRight });
+            if (isFirstRight) {
+              firstTryScore += 10;
+              combo++;
+              addXP(20 + Math.min(15, combo * 3));
+              registerCorrect();
+            } else {
+              combo = 0;
+              addXP(8);
+            }
+            sfx.correct();
+            fb.innerHTML = `<div class="feedback-box ok">${isFirstRight ? "🎉 Hebat! +10 Nilai Resmi!" : "✅ Nah, benar sekarang!"} ${q.explain}</div>`;
+            nextWrap.innerHTML = `<button id="evalNextBtn" class="btn btn-green btn-big">${idx === questions.length - 1 ? "🏆 Lihat Nilai & Sertifikat!" : "➡️ Soal Berikutnya!"}</button>`;
+            document.getElementById("evalNextBtn").addEventListener("click", () => {
+              sfx.click();
+              idx++;
+              if (idx < questions.length) renderStep();
+              else renderEvalReport();
+            });
+          } else {
+            attemptedWrong = true;
+            combo = 0;
+            btn.classList.add("wrong");
+            btn.disabled = true;
+            registerWrong();
+            sfx.wrong();
+            fb.innerHTML = `<div class="feedback-box bad">🙈 Belum tepat! Coba lagi ya — <i>${q.hint}</i></div>`;
+          }
+        });
+      });
+    }
+
+    function renderEvalReport() {
+      const firstTime = !state.completedZones.z5;
+      state.completedZones.z5 = true;
+      state.zoneScores.z5 = Math.max(state.zoneScores.z5 || 0, firstTryScore);
+      state.bestEvalScore = Math.max(state.bestEvalScore || 0, firstTryScore);
+      state.stars += firstTime ? 4 : 1;
+      addXP(firstTime ? 60 : 20);
+      unlockBadge("eval4");
+      if (firstTryScore === 100) unlockBadge("perfect100");
+      saveState();
+      updateHUD();
+      sfx.victory();
+      fireConfetti(firstTryScore >= 80 ? 120 : 70);
+
+      const av = getAvatar();
+      const predikat =
+        firstTryScore >= 90
+          ? "Sangat Baik (Bintang Emas)"
+          : firstTryScore >= 75
+          ? "Baik (Bintang Perak)"
+          : firstTryScore >= 60
+          ? "Cukup (Terus Semangat!)"
+          : "Ayo Latihan Lagi!";
+
+      const indicatorRows = C.evaluasiIndicators
+        .map((ind) => {
+          const subset = results.filter((r) => r.q.indicator === ind.id);
+          const rightCount = subset.filter((r) => r.firstRight).length;
+          const pts = rightCount * 10;
+          return `
+            <tr>
+              <td><b>${ind.id}. ${ind.name}</b><br /><small style="color:#64748b">${ind.mapel} • ${ind.level}</small></td>
+              <td style="text-align:center;">${rightCount}/${subset.length}</td>
+              <td style="text-align:center;"><b>${pts}/${ind.bobot}</b></td>
+            </tr>`;
+        })
+        .join("");
+
+      const reviewHtml = results
+        .map((r) => {
+          const ansText = r.q.choices[r.q.answer];
+          return `
+            <div class="review-item ${r.firstRight ? "ok" : "miss"}">
+              <b>${r.firstRight ? "✅" : "🔁"} Soal ${r.q.no} (${r.q.mapel} • ${r.q.level})</b><br />
+              <span>Jawaban Benar: <b>${ansText}</b></span><br />
+              <small style="color:#475569">${r.q.explain}</small>
+            </div>`;
+        })
+        .join("");
+
+      openModal(`
+        ${modalHeader("z5", "🏆", "Rapor & Sertifikat Evaluasi Kelas IV", "Pelestarian Alam: Lingkungan Hijau & Tanggung Jawab Warga Sekolah")}
+        <div class="modal-body">
+          <div id="certificatePrintArea" class="certificate">
+            <div class="cert-seal">${firstTryScore === 100 ? "💯🏆🌈" : "🎓⭐🌿"}</div>
+            <div style="font-weight:800;font-size:0.82rem;color:#c2410c;letter-spacing:1px;">SERTIFIKAT &amp; LAPORAN EVALUASI</div>
+            <h4 class="cert-heading">${predikat}</h4>
+            <div class="cert-name">${av.emoji} ${state.playerName}</div>
+            <p style="margin:4px 0;font-weight:700;color:#334155;">
+              Nilai Evaluasi Resmi (Percobaan Pertama): <b style="font-size:1.35rem;color:#15803d;">${firstTryScore} / 100</b>
+            </p>
+            <div class="cert-stats">
+              <span class="cert-stat">✅ Benar Pertama: ${firstTryScore / 10}/10</span>
+              <span class="cert-stat">🏆 Rekor Terbaik: ${state.bestEvalScore}/100</span>
+              <span class="cert-stat">🌳 Sekolah ${getEcoPercent()}% Hijau</span>
+            </div>
+
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Indikator Kisi-Kisi</th>
+                  <th style="text-align:center;">Benar</th>
+                  <th style="text-align:center;">Skor</th>
+                </tr>
+              </thead>
+              <tbody>${indicatorRows}</tbody>
+            </table>
+          </div>
+
+          <h4 style="font-family:var(--font-display);margin:10px 0 6px;color:#0f766e;">📖 Pembahasan 10 Soal</h4>
+          <div class="review-list">${reviewHtml}</div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;">
+            <button id="printEvalBtn" class="btn btn-amber">🖨️ Cetak Rapor &amp; Sertifikat</button>
+            <button id="retryEvalBtn" class="btn btn-purple">🔁 Ulangi Evaluasi</button>
+            <button class="btn btn-green" data-close>🗺️ Kembali ke Sekolah</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById("printEvalBtn").addEventListener("click", () => window.print());
+      document.getElementById("retryEvalBtn").addEventListener("click", () => {
+        sfx.click();
+        runZone5();
+      });
+    }
+
+    renderStep();
+  }
+
   // ================= SHARED QUESTION RENDERER =================
   function renderQuestionModal(opts) {
     const q = opts.item;
@@ -1682,7 +2147,10 @@
               )
               .join("")}
           </div>
-          <div style="text-align:center;margin-top:16px;">
+          <div class="feedback-box info" style="margin-top:14px;">
+            🎵 <span><b>Lagu Anak di Game:</b> Tekan tombol <b>🎵</b> di atas untuk memutar/menjeda musik &amp; tombol <b>⏭️</b> untuk ganti antara <i>Taman Ceria</i>, <i>Petualang Hijau</i>, dan <i>Pesta Pelangi</i>!</span>
+          </div>
+          <div style="text-align:center;margin-top:14px;">
             <button class="btn btn-amber" data-close>👍 Mengerti, Ayo Main!</button>
           </div>
         </div>
@@ -1732,6 +2200,7 @@
     document.getElementById("resetProgressBtn").addEventListener("click", () => {
       sfx.wrong();
       localStorage.removeItem(SAVE_KEY);
+      stopMusicLoop();
       state = defaultState();
       player.x = 0.50; player.y = 0.58; player.tx = 0.50; player.ty = 0.58;
       updateHUD();
