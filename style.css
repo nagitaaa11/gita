@@ -578,6 +578,162 @@ button, input {
 .zone-chip.z2 { background: linear-gradient(180deg, #2dd4bf, #0d9488); }
 .zone-chip.z3 { background: linear-gradient(180deg, #38bdf8, #0284c7); }
 .zone-chip.z4 { background: linear-gradient(180deg, #c084fc, #7c3aed); }
+.zone-chip.z5 { background: linear-gradient(180deg, #fbbf24, #ea580c); }
+
+.music-pill {
+  padding: 6px 14px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fef9c3, #fde68a);
+  border-color: #fff;
+  color: #78350f;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  transition: transform 0.12s ease;
+}
+.music-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.music-pill.playing #musicIcon {
+  display: inline-block;
+  animation: musicPulse 0.65s ease-in-out infinite alternate;
+}
+.music-pill.muted {
+  background: rgba(241, 245, 249, 0.92);
+  color: #64748b;
+}
+
+.modal-header.z5 { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 52%, #db2777 100%); }
+
+/* Power-ups & Streak Bar (Level 5 Evaluasi) */
+.eval-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  background: linear-gradient(90deg, #fef3c7, #fed7aa);
+  border: 2.5px solid #fb923c;
+  color: #9a3412;
+}
+.streak-badge.hot {
+  background: linear-gradient(90deg, #fb923c, #ef4444);
+  border-color: #fde047;
+  color: #fff;
+  animation: bounceFloat 1s ease-in-out infinite;
+}
+
+.powerup-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.power-btn {
+  border: 2.5px solid #fff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s;
+}
+.power-btn.p50 { background: linear-gradient(180deg, #c084fc, #7c3aed); }
+.power-btn.phint { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+.power-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.5); }
+.power-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+.cog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  margin-left: 6px;
+}
+.cog-badge.c2 { background: #e0f2fe; color: #0369a1; }
+.cog-badge.c3 { background: #ffedd5; color: #c2410c; }
+
+.eval-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.eval-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+.eval-dot.current { border-color: #f59e0b; background: #fef3c7; color: #92400e; transform: scale(1.12); }
+.eval-dot.right { border-color: #16a34a; background: #4ade80; color: #fff; }
+.eval-dot.retry { border-color: #e11d48; background: #fb7185; color: #fff; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.86rem;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #cbd5e1;
+}
+.report-table th, .report-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.report-table th {
+  background: #dcfce7;
+  color: #14532d;
+  font-family: var(--font-display);
+}
+.review-list {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  margin-top: 12px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.review-item {
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.84rem;
+}
+.review-item.ok { background: #f0fdf4; border-color: #86efac; }
+.review-item.miss { background: #fff1f2; border-color: #fda4af; }
+
+@keyframes musicPulse {
+  from { transform: scale(1) rotate(-8deg); }
+  to { transform: scale(1.22) rotate(8deg); }
+}
 
 .zone-chip.done {
   box-shadow: 0 4px 0 rgba(217, 119, 6, 0.55);
@@ -1371,6 +1527,7 @@ button, input {
   .badge-grid { grid-template-columns: repeat(2, 1fr); }
   .guide-grid { grid-template-columns: 1fr; }
   .zone-chip span.label-text { display: none; }
+  .music-title { display: none; }
   .eco-bar-wrap { width: 72px; }
   .world-hint { display: none; }
 }
