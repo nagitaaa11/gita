@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPT Interaktif — Alam Lestari, Budaya Terjaga (Kelas IV)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green: #16a34a;
+      --green-bright: #4ade80;
+      --green-soft: #dcfce7;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --sky-soft: #e0f2fe;
+      --amber: #f59e0b;
+      --yellow: #fde047;
+      --cream: #fffbeb;
+      --coral: #e11d48;
+      --coral-soft: #ffe4e6;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --ink: #1e293b;
+      --ink-soft: #475569;
+      --font-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+      --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      font-family: var(--font-body);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    /* Subtle Dayak-inspired geometric ribbon matching module cover */
+    .motif-ribbon {
+      height: 12px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #b91c1c 0 18px,
+          #fef08a 18px 26px,
+          #14532d 26px 44px,
+          #fef08a 44px 52px,
+          #ffffff 52px 58px
+        );
+      border-bottom: 2px solid #78350f;
+      flex-shrink: 0;
+    }
+
+    .deck-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px 68px;
+      position: relative;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%);
+    }
+
+    .stage {
+      width: min(1220px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 96px);
+      background: var(--cream);
+      border-radius: 26px;
+      border: 5px solid #fff;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      position: relative;
+      animation: slideIn 0.35s cubic-bezier(.22,1,.36,1);
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 55%, #dcfce7 100%);
+    }
+    .slide.active { display: flex; }
+
+    .slide-inner {
+      flex: 1;
+      padding: clamp(16px, 2.4vw, 34px) clamp(20px, 3vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(10px, 1.5vw, 18px);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: clamp(0.75rem, 1.1vw, 0.92rem);
+      font-weight: 700;
+      background: #fef08a;
+      color: #713f12;
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 3px 0 rgba(180, 83, 9, 0.25);
+    }
+    .pill-tag.green { background: #bbf7d0; color: #14532d; border-color: #16a34a; }
+    .pill-tag.blue { background: #bae6fd; color: #0c4a6e; border-color: #0284c7; }
+    .pill-tag.purple { background: #ddd6fe; color: #4c1d95; border-color: #7c3aed; }
+    .pill-tag.coral { background: #fecdd3; color: #881337; border-color: #e11d48; }
+
+    .time-badge {
+      font-family: var(--font-display);
+      font-size: clamp(0.72rem, 1vw, 0.86rem);
+      color: #0f766e;
+      background: rgba(255,255,255,0.9);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #5eead4;
+      white-space: nowrap;
+    }
+
+    h1.cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      line-height: 1.05;
+      margin: 6px 0;
+      color: var(--green-dark);
+      text-shadow: 0 4px 0 #fff, 0 8px 18px rgba(20, 83, 45, 0.16);
+    }
+    h2.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.55vw, 2.3rem);
+      line-height: 1.12;
+      margin: 0 0 4px;
+      color: var(--green-dark);
+    }
+    .slide-sub {
+      margin: 0 0 clamp(10px, 1.4vw, 18px);
+      font-size: clamp(0.86rem, 1.25vw, 1.08rem);
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Cover theme */
+    .cover-slide {
+      background:
+        radial-gradient(circle at 86% 18%, #fde047 0 58px, rgba(253,224,71,0.18) 140px, transparent 220px),
+        linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #4ade80 52%, #22c55e 78%, #15803d 100%);
+    }
+    .cover-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 5px solid #fff;
+      border-radius: 30px;
+      padding: clamp(18px, 2.6vw, 34px);
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: 0 12px 0 rgba(21, 128, 61, 0.25), 0 24px 48px rgba(15, 23, 42, 0.2);
+    }
+    .cover-banner {
+      display: inline-block;
+      margin: 6px 0 12px;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #fbbf24);
+      border: 3px solid #fff;
+      box-shadow: 0 5px 0 #b45309;
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.4vw, 1.18rem);
+      color: #422006;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-weight: 800;
+      font-size: clamp(0.75rem, 1.05vw, 0.92rem);
+      color: #166534;
+    }
+    .cover-meta span {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .cover-author {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px dashed #bbf7d0;
+      font-size: clamp(0.76rem, 1.05vw, 0.92rem);
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .float-emoji {
+      position: absolute;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.16));
+      animation: bob 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(10px, 1.5vw, 20px); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 18px); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.2vw, 14px); }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1vw, 12px); }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: clamp(12px, 1.5vw, 18px);
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.08);
+    }
+    .card.green { background: #f0fdf4; border-color: #4ade80; box-shadow: 0 7px 0 rgba(22, 163, 74, 0.18); }
+    .card.blue  { background: #f0f9ff; border-color: #38bdf8; box-shadow: 0 7px 0 rgba(2, 132, 199, 0.18); }
+    .card.amber { background: #fffbeb; border-color: #fbbf24; box-shadow: 0 7px 0 rgba(217, 119, 6, 0.18); }
+    .card.coral { background: #fff1f2; border-color: #fb7185; box-shadow: 0 7px 0 rgba(225, 29, 72, 0.18); }
+    .card.purple{ background: #faf5ff; border-color: #c084fc; box-shadow: 0 7px 0 rgba(124, 58, 237, 0.18); }
+    .card.teal  { background: #f0fdfa; border-color: #2dd4bf; box-shadow: 0 7px 0 rgba(13, 148, 136, 0.18); }
+
+    .card-emoji { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; margin-bottom: 4px; }
+    .card h3 {
+      margin: 2px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+      color: var(--ink);
+    }
+    .card p, .card li {
+      margin: 0;
+      font-size: clamp(0.78rem, 1.08vw, 0.96rem);
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1.38;
+    }
+    .card ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 5px; }
+
+    /* Bin cards */
+    .bin-card { text-align: center; color: #fff; border: 4px solid #fff; }
+    .bin-card.org { background: linear-gradient(180deg, #4ade80, #15803d); box-shadow: 0 8px 0 #14532d; }
+    .bin-card.anorg { background: linear-gradient(180deg, #facc15, #ca8a04); color: #422006; box-shadow: 0 8px 0 #854d0e; }
+    .bin-card.b3 { background: linear-gradient(180deg, #fb7185, #be123c); box-shadow: 0 8px 0 #881337; }
+    .bin-card h3, .bin-card p { color: inherit; }
+
+    /* Interactive Compare Cards */
+    .compare-box { cursor: pointer; transition: transform 0.16s, opacity 0.2s; }
+    .compare-box:hover { transform: translateY(-4px) scale(1.01); }
+    .compare-box.highlight { outline: 4px solid #f59e0b; }
+
+    /* Interactive Quiz Buttons */
+    .quiz-q {
+      background: #fff;
+      border: 3px solid #38bdf8;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .quiz-q h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(0.86rem, 1.15vw, 1rem);
+      color: #0f172a;
+    }
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-btn {
+      border: 2.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: clamp(0.74rem, 0.98vw, 0.88rem);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .q-btn:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .q-btn.ok { background: #4ade80; border-color: #15803d; color: #14532d; }
+    .q-btn.no { background: #fecdd3; border-color: #e11d48; color: #881337; }
+
+    /* Timer widget */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e293b;
+      color: #fde047;
+      border: 3px solid #fbbf24;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+    }
+
+    /* Chunky action buttons */
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: var(--font-display);
+      font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      box-shadow: 0 5px 0 #14532d;
+      transition: transform 0.12s;
+    }
+    .act-btn:hover { transform: translateY(-2px) scale(1.03); }
+    .act-btn.amber { background: linear-gradient(180deg, #fde047, #f59e0b); color: #422006; box-shadow: 0 5px 0 #b45309; }
+    .act-btn.blue { background: linear-gradient(180deg, #38bdf8, #0284c7); box-shadow: 0 5px 0 #0c4a6e; }
+    .act-btn.pink { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 5px 0 #881337; }
+    .act-btn.sm { padding: 5px 12px; font-size: 0.8rem; border-width: 2px; box-shadow: 0 3px 0 rgba(0,0,0,0.22); }
+
+    /* Bottom Controls Bar */
+    .deck-controls {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+    }
+    .ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .ctrl-btn:hover { background: #dcfce7; border-color: #16a34a; }
+    .slide-counter {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 68px;
+      text-align: center;
+      color: #14532d;
+    }
+
+    /* Slide Progress Bar */
+    .deck-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #4ade80, #facc15, #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      width: min(420px, 92vw);
+      max-height: 44vh;
+      overflow-y: auto;
+      background: #fffbeb;
+      border: 4px solid #f59e0b;
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+      z-index: 40;
+      display: none;
+    }
+    .notes-drawer.open { display: block; animation: slideIn 0.2s ease; }
+    .notes-drawer h4 { margin: 0 0 6px; font-family: var(--font-display); color: #92400e; }
+    .notes-drawer p { margin: 0; font-size: 0.9rem; font-weight: 700; color: #334155; line-height: 1.45; }
+
+    /* Mini Footer on slides */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 24px;
+      background: rgba(255,255,255,0.78);
+      border-top: 2px solid #bbf7d0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #166534;
+      flex-shrink: 0;
+    }
+
+    #pptConfetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    /* Responsive smaller viewports */
+    @media (max-width: 860px) {
+      .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .stage { aspect-ratio: auto; height: calc(100vh - 96px); }
+    }
+
+    /* Print ALL slides nicely to PDF */
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      html, body { overflow: visible !important; background: #fff !important; height: auto !important; }
+      .deck-shell { padding: 0 !important; background: #fff !important; display: block !important; }
+      .stage { width: 100% !important; max-height: none !important; aspect-ratio: auto !important; border: none !important; box-shadow: none !important; overflow: visible !important; }
+      .slide { display: flex !important; page-break-after: always; min-height: 185mm; border: 2px solid #86efac; margin-bottom: 6mm; border-radius: 16px; overflow: hidden; }
+      .deck-controls, .notes-drawer, #pptConfetti { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div id="stage" class="stage">
+
+      <!-- ============ SLIDE 1: COVER ============ -->
+      <section class="slide cover-slide active" data-notes="Selamat pagi anak-anak! Buka dengan salam, doa, cek kehadiran, dan sampaikan bahwa hari ini kita akan berpetualang belajar menjaga kebersihan sekolah sekaligus bermain game seru EcoSchool Quest!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="float-emoji" style="top:12%;left:4%;">🌳</div>
+          <div class="float-emoji" style="bottom:14%;left:6%;animation-delay:-.8s;">🌻</div>
+          <div class="float-emoji" style="top:16%;right:6%;animation-delay:-1.4s;">🦋</div>
+          <div class="float-emoji" style="bottom:12%;right:5%;animation-delay:-.4s;">♻️</div>
+
+          <div class="cover-card">
+            <span class="pill-tag green">📘 MODUL AJAR TEMATIK • IPAS &amp; PENDIDIKAN PANCASILA</span>
+            <h1 class="cover-title">ALAM LESTARI,<br />BUDAYA TERJAGA</h1>
+            <div class="cover-banner">Menjaga Kebersihan Lingkungan Sekolah &amp; Tanggung Jawab Warga Sekolah</div>
+            <div class="cover-meta">
+              <span>🏫 SD / MI • Kelas IV / Semester 1 / Fase B</span>
+              <span>⏱️ 2 JP (2 × 35 Menit)</span>
+              <span>🧩 Problem Based Learning (PBL)</span>
+              <span>🎮 Terintegrasi EcoSchool Quest</span>
+            </div>
+            <div class="cover-author">
+              Disusun oleh: <b style="color:#15803d;">Nagita Pricilla Rhamadani</b><br />
+              Program Studi Pendidikan Guru Madrasah Ibtidaiyah • Fakultas Agama Islam<br />
+              Universitas Muhammadiyah Palangkaraya • <b>2026</b>
+            </div>
+          </div>
+        </div>
+        <div class="deck-progress" style="width:6.25%;"></div>
+      </section>
+
+      <!-- ============ SLIDE 2: TUJUAN PEMBELAJARAN ============ -->
+      <section class="slide" data-notes="Ajak siswa membaca tujuan belajar dengan suara lantang dan semangat. Sampaikan bahwa hari ini mereka akan menjadi 'Pahlawan Sekolah Hijau'!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag green">🎯 Peta Misi Hari Ini</span>
+            <span class="time-badge">⏱️ Kegiatan Pembuka • 10 Menit</span>
+          </div>
+          <h2 class="slide-title">Halo Jagoan Kelas IV! Apa yang Akan Kita Kuasai?</h2>
+          <p class="slide-sub">Selesaikan misi belajar hari ini supaya kamu jadi <b>Pahlawan Sekolah Hijau</b>! 🌟</p>
+
+          <div class="grid-4">
+            <div class="card green">
+              <div class="card-emoji">🧹</div>
+              <h3>Misi 1 (IPAS)</h3>
+              <p>Menemukan minimal <b>3 cara</b> menjaga kebersihan lingkungan sekolah dengan tepat.</p>
+            </div>
+            <div class="card teal">
+              <div class="card-emoji">💨</div>
+              <h3>Misi 2 (IPAS)</h3>
+              <p>Menjelaskan minimal <b>2 manfaat</b> sekolah bersih bagi kesehatan &amp; alam.</p>
+            </div>
+            <div class="card blue">
+              <div class="card-emoji">⚖️</div>
+              <h3>Misi 3 (Pancasila)</h3>
+              <p>Membedakan minimal <b>2 hak</b> dan <b>2 kewajiban</b> warga sekolah.</p>
+            </div>
+            <div class="card purple">
+              <div class="card-emoji">🤝</div>
+              <h3>Misi 4 (Pancasila)</h3>
+              <p>Menentukan <b>perilaku bertanggung jawab</b> &amp; kerja sama merawat sekolah.</p>
+            </div>
+          </div>
+
+          <div class="card amber" style="margin-top:16px;text-align:center;">
+            <h3>✨ Aturan Seru Kelas Kita: 1) Aktif Mengamati • 2) Saling Mendengarkan • 3) Kerja Sama dengan Sopan!</h3>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 2 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 3: PERTANYAAN PEMANTIK (BERSIH VS KOTOR) ============ -->
+      <section class="slide" data-notes="Klik kedua kartu untuk menyorot perbandingan! Tanyakan kepada siswa: 'Lebih senang belajar di sekolah yang kiri atau kanan? Kenapa?' Lalu lanjutkan ke pertanyaan pemantik.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag">👀 Apersepsi &amp; Pertanyaan Pemantik</span>
+            <span class="time-badge">⏱️ Klik kartu untuk menyorot!</span>
+          </div>
+          <h2 class="slide-title">Pilih Mana: Sekolah A atau Sekolah B?</h2>
+          <p class="slide-sub">Amati kedua kondisi di bawah ini lalu ceritakan pendapatmu dengan lantang! 🙋</p>
+
+          <div class="grid-2">
+            <div class="card green compare-box" onclick="this.classList.toggle('highlight')">
+              <div style="font-size:clamp(2.4rem,4.6vw,4rem);text-align:center;letter-spacing:6px;">🏫🌻🌳🦋✨</div>
+              <h3 style="text-align:center;color:#15803d;">Sekolah A: Bersih &amp; Hijau!</h3>
+              <ul>
+                <li>Halaman rapi, bebas bungkus makanan.</li>
+                <li>Bunga mekar, kupu-kupu &amp; udara segar.</li>
+                <li>Selokan lancar, tidak ada bau &amp; genangan.</li>
+                <li>Belajar terasa nyaman, sehat &amp; semangat!</li>
+              </ul>
+            </div>
+            <div class="card coral compare-box" onclick="this.classList.toggle('highlight')">
+              <div style="font-size:clamp(2.4rem,4.6vw,4rem);text-align:center;letter-spacing:6px;">🏫🗑️🦟🍂💦</div>
+              <h3 style="text-align:center;color:#be123c;">Sekolah B: Kurang Terawat!</h3>
+              <ul>
+                <li>Sampah plastik berserakan di halaman &amp; kolong meja.</li>
+                <li>Tanaman layu dan kering karena jarang disiram.</li>
+                <li>Selokan mampet → genangan air &amp; sarang nyamuk!</li>
+                <li>Belajar jadi tidak nyaman &amp; mudah sakit.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card blue" style="margin-top:14px;text-align:center;">
+            <p style="font-size:clamp(0.86rem,1.2vw,1.02rem);color:#0c4a6e;">
+              💬 <b>Tanya Jawab:</b> Apa perbedaan keduanya? • Mengapa kita perlu menjaga kebersihan? • <b>Siapa</b> yang bertanggung jawab?
+            </p>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 3 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 4: PBL TAHAP 1 ============ -->
+      <section class="slide" data-notes="Tahap 1 PBL: Orientasi Peserta Didik terhadap Masalah. Dorong rasa ingin tahu dan bernalar kritis. Arahkan siswa menyimpulkan bahwa kebersihan bukan hanya tugas petugas sekolah, tapi seluruh warga sekolah.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag coral">🔍 PBL Tahap 1 • Orientasi Masalah</span>
+            <span class="time-badge">⏱️ Bernalar Kritis &amp; Rasa Ingin Tahu</span>
+          </div>
+          <h2 class="slide-title">Detektif Lingkungan: Masalah Apa yang Terjadi?</h2>
+          <p class="slide-sub">Pecahkan 4 misteri ini bersama teman sebangkumu!</p>
+
+          <div class="grid-2">
+            <div class="card amber">
+              <div class="card-emoji">1️⃣ 🍬</div>
+              <h3>Mengapa sekolah bisa kotor?</h3>
+              <p>Membuang bungkus jajan sembarangan, lupa jadwal piket, atau menaruh sampah di bawah meja.</p>
+            </div>
+            <div class="card coral">
+              <div class="card-emoji">2️⃣ 🦠</div>
+              <h3>Apa akibat jika dibiarkan?</h3>
+              <p>Bau tidak sedap, selokan tersumbat, banjir kecil/genangan, nyamuk berkembang biak, dan siswa mudah sakit.</p>
+            </div>
+            <div class="card blue">
+              <div class="card-emoji">3️⃣ 👩‍🏫</div>
+              <h3>Siapa yang bertanggung jawab?</h3>
+              <p><b>SEMUA warga sekolah!</b> Siswa, guru, kepala sekolah, dan penjaga sekolah bekerja sama.</p>
+            </div>
+            <div class="card green">
+              <div class="card-emoji">4️⃣ 💡</div>
+              <h3>Apa yang bisa kamu lakukan?</h3>
+              <p>Pungut sampah saat istirahat, pilah sesuai jenisnya, rawat tanaman, dan saling mengingatkan dengan sopan!</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 4 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 5: MATERI IPAS 1 (3 TONG & 3R) ============ -->
+      <section class="slide" data-notes="Kaitkan langsung dengan mini-game Zona 1 'Bank Sampah Ajaib' di EcoSchool Quest! Beri contoh nyata di tas bekal siswa (botol minum pakai ulang = Reuse!).">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag green">🌿 Materi IPAS • Pengelolaan Sampah</span>
+            <span class="time-badge">🎮 Ada di Game: Zona 1!</span>
+          </div>
+          <h2 class="slide-title">Kenali 3 Tong Sampah &amp; Jurus Ajaib 3R!</h2>
+          <p class="slide-sub">Sampah yang dipilah dengan benar bisa menyelamatkan bumi! ♻️</p>
+
+          <div class="grid-3">
+            <div class="card bin-card org">
+              <div class="card-emoji">🟢</div>
+              <h3>ORGANIK</h3>
+              <p>Sisa buah, sayur, nasi &amp; daun kering.<br /><b>Bisa jadi kompos penyubur tanaman!</b></p>
+            </div>
+            <div class="card bin-card anorg">
+              <div class="card-emoji">🟡</div>
+              <h3>ANORGANIK</h3>
+              <p>Botol plastik, kertas bekas, kaleng.<br /><b>Bisa didaur ulang jadi barang baru!</b></p>
+            </div>
+            <div class="card bin-card b3">
+              <div class="card-emoji">🔴</div>
+              <h3>B3 (BERBAHAYA)</h3>
+              <p>Baterai bekas, lampu neon rusak, obat.<br /><b>Jangan dibuang sembarangan!</b></p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="card green" style="text-align:center;">
+              <h3>🛍️ Reduce (Kurangi)</h3>
+              <p>Bawa tas kain &amp; tumbler sendiri agar kurangi plastik.</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <h3>🪴 Reuse (Pakai Ulang)</h3>
+              <p>Ubah botol bekas menjadi pot bunga lucu di kelas!</p>
+            </div>
+            <div class="card blue" style="text-align:center;">
+              <h3>🔄 Recycle (Daur Ulang)</h3>
+              <p>Olah kertas &amp; plastik bekas menjadi karya bermanfaat.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 5 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 6: MATERI IPAS 2 (CARA & MANFAAT) ============ -->
+      <section class="slide" data-notes="Tanyakan kepada siswa: 'Apa manfaat yang paling terasa kalau kelas kita bersih?' Pastikan siswa mencatat minimal 3 cara dan 2 manfaat untuk LKPD nanti.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag green">🌱 Materi IPAS • Cara &amp; Manfaat</span>
+            <span class="time-badge">🎮 Ada di Game: Zona 2!</span>
+          </div>
+          <h2 class="slide-title">Cara Mudah &amp; Manfaat Sekolah Hijau</h2>
+          <p class="slide-sub">Tindakan kecil setiap hari membuat perbedaan besar bagi alam! 🌏</p>
+
+          <div class="grid-2">
+            <div class="card green">
+              <div class="card-emoji">✅</div>
+              <h3>Cara Menjaga Kebersihan Sekolah</h3>
+              <ul>
+                <li>🧹 <b>Piket rutin:</b> menyapu lantai &amp; merapikan meja.</li>
+                <li>🗑️ <b>Buang sampah tepat tempatnya</b> &amp; pilah jenisnya.</li>
+                <li>💧 <b>Hemat air &amp; listrik:</b> tutup keran, matikan lampu siang.</li>
+                <li>🌳 <b>Rawat tanaman &amp; selokan:</b> siram bunga &amp; bersihkan daun.</li>
+              </ul>
+            </div>
+            <div class="card blue">
+              <div class="card-emoji">🌟</div>
+              <h3>Manfaat Lingkungan Sekolah Bersih</h3>
+              <ul>
+                <li>🩺 <b>Lebih Sehat:</b> mengurangi risiko penyakit &amp; sarang nyamuk.</li>
+                <li>📚 <b>Nyaman Belajar:</b> udara segar bikin otak fokus &amp; ceria!</li>
+                <li>💨 <b>Udara Sejuk:</b> pohon menghasilkan <b>oksigen</b> segar.</li>
+                <li>🌧️ <b>Cegah Banjir:</b> selokan lancar &amp; akar pohon menyerap hujan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card amber" style="margin-top:14px;text-align:center;">
+            <p style="color:#78350f;">☀️ <b>Bonus Sains:</b> Panel surya mengubah sinar matahari menjadi listrik bersih tanpa polusi!</p>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 6 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 7: PENDIDIKAN PANCASILA (HAK VS KEWAJIBAN) ============ -->
+      <section class="slide" data-notes="Bantu siswa membedakan HAK (yang diterima) dan KEWAJIBAN (yang dilakukan) dengan gerakan tangan: tangan menadah = Hak, tangan menyapu/bekerja = Kewajiban!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag blue">⚖️ Materi Pendidikan Pancasila</span>
+            <span class="time-badge">🎮 Ada di Game: Zona 3!</span>
+          </div>
+          <h2 class="slide-title">Hak vs Kewajiban Warga Sekolah</h2>
+          <p class="slide-sub">Hak dan kewajiban berjalan seimbang seperti dua sayap kupu-kupu! 🦋</p>
+
+          <div class="grid-2">
+            <div class="card blue">
+              <div class="card-emoji">🤲🎁</div>
+              <h3 style="color:#0369a1;">HAK (Yang Kita Terima)</h3>
+              <ul>
+                <li>Belajar di ruang kelas yang <b>bersih, sehat &amp; nyaman</b>.</li>
+                <li>Menggunakan fasilitas sekolah yang terawat.</li>
+                <li>Menghirup udara segar di taman sekolah.</li>
+                <li>Mendapat perlakuan adil dari guru dan teman.</li>
+              </ul>
+            </div>
+            <div class="card amber">
+              <div class="card-emoji">💪🧹</div>
+              <h3 style="color:#b45309;">KEWAJIBAN (Yang Harus Dilakukan)</h3>
+              <ul>
+                <li>Melaksanakan <b>piket kelas</b> sesuai jadwal.</li>
+                <li><b>Membuang sampah</b> pada tempat sampah yang sesuai.</li>
+                <li>Menjaga meja, tembok &amp; fasilitas (tidak mencoret).</li>
+                <li>Merawat tanaman &amp; saling mengingatkan dengan sopan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card green" style="margin-top:14px;text-align:center;">
+            <h3>💡 Rumus Mudah: Laksanakan <u>KEWAJIBAN</u> dulu, nikmati <u>HAK</u> dengan bahagia!</h3>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 7 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 8: TANGGUNG JAWAB & KEARIFAN LOKAL ============ -->
+      <section class="slide" data-notes="Hubungkan dengan kearifan lokal kebersamaan/gotong royong (mis. budaya saling menolong & menjaga alam lestari seperti semangat Huma Betang di Kalimantan Tengah).">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag purple">🤝 Tanggung Jawab &amp; Budaya Terjaga</span>
+            <span class="time-badge">🇮🇩 Nilai Pancasila &amp; Kearifan Lokal</span>
+          </div>
+          <h2 class="slide-title">Contoh Sikap Keren Warga Sekolah!</h2>
+          <p class="slide-sub">Menjaga alam lestari adalah budaya baik yang kita wariskan turun-temurun! 🌿</p>
+
+          <div class="grid-4">
+            <div class="card green">
+              <div class="card-emoji">🍱</div>
+              <h3>Mandiri &amp; Jujur</h3>
+              <p>Buang bungkus bekal sendiri meski tidak dilihat guru. Kembalikan barang teman yang jatuh!</p>
+            </div>
+            <div class="card blue">
+              <div class="card-emoji">🚶</div>
+              <h3>Disiplin &amp; Tertib</h3>
+              <p>Datang tepat waktu, antre tertib di kantin, dan tidak mencoret meja atau dinding kelas.</p>
+            </div>
+            <div class="card amber">
+              <div class="card-emoji">🤝</div>
+              <h3>Gotong Royong (Sila 3)</h3>
+              <p>Jika teman piket absen, bagi tugas bersama! Kerja bakti bikin pekerjaan berat jadi ringan.</p>
+            </div>
+            <div class="card purple">
+              <div class="card-emoji">🗣️</div>
+              <h3>Musyawarah (Sila 4)</h3>
+              <p>Diskusikan tema poster &amp; jadwal piket bersama. Dengarkan pendapat semua teman!</p>
+            </div>
+          </div>
+
+          <div class="card teal" style="margin-top:14px;text-align:center;">
+            <p style="color:#115e59;">🏡 <b>Alam Lestari, Budaya Terjaga:</b> Kearifan lokal mengajarkan kita hidup rukun, bergotong royong, dan mencintai alam sekitar!</p>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 8 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 9: PBL TAHAP 2 & 3 ============ -->
+      <section class="slide" data-notes="Bentuk kelompok kecil (4 siswa per kelompok sesuai LKPD). Pastikan tiap siswa punya peran sederhana agar semua ikut aktif.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag blue">👥 PBL Tahap 2 &amp; 3 • Kerja Kelompok</span>
+            <span class="time-badge">⏱️ Diskusi &amp; Penyelidikan • 10 Menit</span>
+          </div>
+          <h2 class="slide-title">Waktunya Tim Detektif Bersatu!</h2>
+          <p class="slide-sub">Bentuk kelompok berisi 4 orang, bagi tugas, lalu isi LKPD bersama! 📋</p>
+
+          <div class="grid-2">
+            <div class="card amber">
+              <div class="card-emoji">🎭</div>
+              <h3>Pembagian Peran Anggota Tim</h3>
+              <ul>
+                <li><b>1. Kapten Tim:</b> memimpin diskusi agar tertib.</li>
+                <li><b>2. Pengamat Hebat:</b> melihat gambar &amp; kondisi sekolah.</li>
+                <li><b>3. Penulis Cilik:</b> mencatat hasil di lembar LKPD.</li>
+                <li><b>4. Desainer &amp; Juru Bicara:</b> hias poster &amp; presentasi!</li>
+              </ul>
+            </div>
+            <div class="card green">
+              <div class="card-emoji">🔎</div>
+              <h3>Checklist Diskusi pada LKPD</h3>
+              <ul>
+                <li>Cara menjaga kebersihan sekolah (minimal 3).</li>
+                <li>Manfaat bagi kesehatan &amp; kelestarian lingkungan.</li>
+                <li>Hak dan kewajiban warga sekolah.</li>
+                <li>Contoh tanggung jawab &amp; gotong royong bersama.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 9 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 10: PBL TAHAP 4 (LKPD POSTER + TIMER) ============ -->
+      <section class="slide" data-notes="Bagikan kertas HVS/karton dan spidol. Klik tombol Mulai Timer 15 Menit agar siswa semangat dan disiplin waktu mengerjakan poster LKPD!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag purple">🎨 PBL Tahap 4 • Karya Poster (LKPD)</span>
+            <div class="timer-pill">
+              <span>⏳</span>
+              <span id="timerDisplay">15:00</span>
+              <button class="act-btn sm amber" onclick="toggleTimer()" id="timerBtn">Mulai</button>
+              <button class="act-btn sm pink" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+          <h2 class="slide-title">Ayo Buat Poster: “Sekolah Bersih, Tanggung Jawab Bersama!”</h2>
+          <p class="slide-sub">Ikuti 5 langkah mudah sesuai lembar LKPD <b>Alam Lestari, Budaya Terjaga</b>:</p>
+
+          <div class="grid-5">
+            <div class="card green" style="text-align:center;">
+              <div class="card-emoji">1️⃣</div>
+              <h3>Judul &amp; Tema</h3>
+              <p>Tulis tema poster besar &amp; jelas!</p>
+            </div>
+            <div class="card blue" style="text-align:center;">
+              <div class="card-emoji">2️⃣</div>
+              <h3>Kalimat Ajakan</h3>
+              <p>Ajak warga sekolah menjaga kebersihan.</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-emoji">3️⃣</div>
+              <h3>3 Contoh Aksi</h3>
+              <p>Tulis minimal 3 tindakan nyata di sekolah.</p>
+            </div>
+            <div class="card coral" style="text-align:center;">
+              <div class="card-emoji">4️⃣</div>
+              <h3>Hak &amp; Kewajiban</h3>
+              <p>Sertakan pesan untuk warga sekolah.</p>
+            </div>
+            <div class="card purple" style="text-align:center;">
+              <div class="card-emoji">5️⃣</div>
+              <h3>Hias Menarik!</h3>
+              <p>Tambahkan gambar &amp; warna ceria!</p>
+            </div>
+          </div>
+
+          <div class="card green" style="margin-top:14px;text-align:center;">
+            <h3>💚 Slogan Penyemangat: <i>“Jaga Sekolah Kita, Jaga Masa Depan Kita!”</i></h3>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 10 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 11: PRESENTASI KELOMPOK ============ -->
+      <section class="slide" data-notes="Beri tepuk tangan meriah setiap kelompok selesai tampil! Ajak kelompok lain memberi pujian atau masukan dengan kalimat santun.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag coral">🎤 Waktunya Presentasi!</span>
+            <span class="time-badge">⏱️ Percaya Diri &amp; Santun</span>
+          </div>
+          <h2 class="slide-title">Tampilkan Poster Keren Kelompokmu!</h2>
+          <p class="slide-sub">Semua kelompok adalah bintang hari ini! ⭐</p>
+
+          <div class="grid-2">
+            <div class="card blue">
+              <div class="card-emoji">🌟</div>
+              <h3>Tips Presenter Cilik Hebat</h3>
+              <ul>
+                <li>Ucapkan salam &amp; perkenalkan nama kelompok.</li>
+                <li>Tunjukkan poster &amp; bacakan kalimat ajakannya.</li>
+                <li>Jelaskan 3 contoh aksi menjaga kebersihan.</li>
+                <li>Gunakan suara jelas, tersenyum &amp; percaya diri!</li>
+              </ul>
+            </div>
+            <div class="card green">
+              <div class="card-emoji">👏</div>
+              <h3>Tips Pendengar yang Baik</h3>
+              <ul>
+                <li>Dengarkan teman yang sedang berbicara.</li>
+                <li>Beri pujian tulus: <i>“Postermu sangat rapi!”</i></li>
+                <li>Sampaikan masukan dengan bahasa santun.</li>
+                <li>Berikan <b>tepuk tangan meriah</b>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-top:14px;">
+            <button class="act-btn amber" onclick="firePptConfetti()">🎉 Beri Tepuk Tangan &amp; Confetti!</button>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 11 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 12: INTEGRASI GAMIFIKASI ECOSCHOOL QUEST ============ -->
+      <section class="slide" data-notes="Buka game EcoSchool Quest dari tombol hijau di bawah atau lewat GitHub Pages! Ajak siswa bergantian di proyektor atau berkelompok memilih karakter dan menaklukkan 5 zona sambil mendengarkan lagu anak!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag purple">🎮 Gamifikasi Kelas • EcoSchool Quest</span>
+            <span class="time-badge">🎵 Lengkap dengan 3 Lagu Anak!</span>
+          </div>
+          <h2 class="slide-title">Ayo Masuk Dunia Game: EcoSchool Quest!</h2>
+          <p class="slide-sub">Pilih karakter <b>Gita, Raka, Siti, atau Budi</b>, jalan di halaman SD Hijau Ceria &amp; taklukkan 5 Zona!</p>
+
+          <div class="grid-5">
+            <div class="card green" style="text-align:center;">
+              <div class="card-emoji">♻️</div>
+              <h3>Lv.1 Bank Sampah</h3>
+              <p>Pilah sampah kilat: Organik, Anorganik &amp; B3!</p>
+            </div>
+            <div class="card teal" style="text-align:center;">
+              <div class="card-emoji">🌿</div>
+              <h3>Lv.2 Taman &amp; Energi</h3>
+              <p>Siram bunga, tutup keran &amp; tanam pohon!</p>
+            </div>
+            <div class="card blue" style="text-align:center;">
+              <div class="card-emoji">🚦</div>
+              <h3>Lv.3 Tata Tertib</h3>
+              <p>Pilih sikap tertib, jujur &amp; musyawarah!</p>
+            </div>
+            <div class="card purple" style="text-align:center;">
+              <div class="card-emoji">⚡</div>
+              <h3>Lv.4 Festival Bos</h3>
+              <p>Kalahkan Monster Sampah &amp; Malas!</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-emoji">🎓</div>
+              <h3>Lv.5 Evaluasi IV</h3>
+              <p>10 soal resmi + 50:50 + Rapor Nilai 100!</p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px;">
+            <a href="index.html" target="_blank" class="act-btn">🚀 Buka Game EcoSchool Quest!</a>
+            <span class="pill-tag">🏆 8 Lencana • 🌈 Pelangi di 100% • 🖨️ Cetak Sertifikat</span>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 12 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 13: KUIS CEPAT INTERAKTIF ============ -->
+      <section class="slide" data-notes="PBL Tahap 5: Penguatan & Evaluasi. Ajak seluruh kelas mengangkat tangan memilih jawaban, lalu klik tombolnya untuk melihat benar/salah secara langsung!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag green">⚡ PBL Tahap 5 • Kuis Cepat Kelas!</span>
+            <span class="time-badge">⏱️ Klik jawaban bersama siswa!</span>
+          </div>
+          <h2 class="slide-title">Tebak Bareng Yuk! Siapa Paling Cepat?</h2>
+
+          <div class="quiz-q">
+            <h4>1. Saat istirahat, ada bungkus makanan berserakan di halaman. Sebaiknya kita ....</h4>
+            <div class="quiz-opts">
+              <button class="q-btn" onclick="checkQuick(this,false)">A. Menunggu petugas</button>
+              <button class="q-btn" onclick="checkQuick(this,false)">B. Menendang ke sudut</button>
+              <button class="q-btn" onclick="checkQuick(this,true)">C. Mengambil &amp; membuang ke tempat sampah ✅</button>
+            </div>
+          </div>
+
+          <div class="quiz-q">
+            <h4>2. Contoh <u>HAK</u> peserta didik yang berkaitan dengan kebersihan adalah ....</h4>
+            <div class="quiz-opts">
+              <button class="q-btn" onclick="checkQuick(this,true)">A. Mendapat lingkungan sekolah yang bersih &amp; nyaman ✅</button>
+              <button class="q-btn" onclick="checkQuick(this,false)">B. Membuang sampah sembarangan</button>
+              <button class="q-btn" onclick="checkQuick(this,false)">C. Menyuruh teman piket terus</button>
+            </div>
+          </div>
+
+          <div class="quiz-q">
+            <h4>3. Anggota piket Sari tidak hadir hari ini. Sikap bertanggung jawab adalah ....</h4>
+            <div class="quiz-opts">
+              <button class="q-btn" onclick="checkQuick(this,false)">A. Membatalkan piket</button>
+              <button class="q-btn" onclick="checkQuick(this,false)">B. Menyalahkan teman</button>
+              <button class="q-btn" onclick="checkQuick(this,true)">C. Membagi ulang tugas &amp; piket bersama ✅</button>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 13 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 14: EVALUASI & GLOSARIUM ============ -->
+      <section class="slide" data-notes="Jelaskan bahwa soal evaluasi lengkap (10 nomor, bobot 10 = nilai 100) sudah tersedia di lembar cetak dan juga di Level 5 game EcoSchool Quest! Tinjau sebentar 7 istilah penting di Glosarium.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag amber">📝 Evaluasi &amp; Kamus Mini</span>
+            <span class="time-badge">Skor Maksimal: 100</span>
+          </div>
+          <h2 class="slide-title">Info Evaluasi Resmi &amp; Glosarium Pintar</h2>
+
+          <div class="grid-2">
+            <div class="card amber">
+              <div class="card-emoji">💯</div>
+              <h3>Evaluasi 10 Soal Pilihan Ganda</h3>
+              <ul>
+                <li>IPAS: Cara &amp; manfaat menjaga kebersihan (4 soal • C2).</li>
+                <li>Pancasila: Hak &amp; kewajiban (2 soal • C2) + Tanggung jawab (2 soal • C3).</li>
+                <li>Gabungan: Kerja sama &amp; gotong royong (2 soal • C3).</li>
+                <li><b>Rumus Nilai:</b> Jumlah Benar × 10 = <b>100</b>!</li>
+              </ul>
+            </div>
+            <div class="card green">
+              <div class="card-emoji">📖</div>
+              <h3>Glosarium Kunci Hari Ini</h3>
+              <ul>
+                <li><b>Kebersihan:</b> bebas kotoran pengganggu kesehatan.</li>
+                <li><b>Pelestarian:</b> menjaga &amp; merawat agar tetap lestari.</li>
+                <li><b>Hak / Kewajiban:</b> yang diterima / yang wajib dilakukan.</li>
+                <li><b>Tanggung Jawab:</b> sadar melaksanakan tugas.</li>
+                <li><b>Gotong Royong:</b> bekerja bersama mencapai tujuan.</li>
+                <li><b>Kearifan Lokal:</b> nilai &amp; kebiasaan baik warisan budaya.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 14 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 15: REFLEKSI & JANJI ============ -->
+      <section class="slide" data-notes="Kegiatan Penutup: Ajak 2–3 siswa menjawab refleksi secara jujur, lalu ucapkan Janji Pahlawan Sekolah bersama-sama sambil mengangkat tangan!">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="slide-header">
+            <span class="pill-tag blue">💭 Kegiatan Penutup • Refleksi</span>
+            <span class="time-badge">⏱️ 10 Menit</span>
+          </div>
+          <h2 class="slide-title">Refleksi &amp; Janji Pahlawan Sekolah!</h2>
+          <p class="slide-sub">Ceritakan perasaan dan aksimu setelah belajar hari ini! 💖</p>
+
+          <div class="grid-4">
+            <div class="card green" style="text-align:center;">
+              <div class="card-emoji">💡</div>
+              <h3>Hal Baru</h3>
+              <p>Apa hal paling penting yang kamu pelajari hari ini?</p>
+            </div>
+            <div class="card blue" style="text-align:center;">
+              <div class="card-emoji">🤝</div>
+              <h3>Mengapa Bersama?</h3>
+              <p>Mengapa kebersihan tanggung jawab semua warga?</p>
+            </div>
+            <div class="card amber" style="text-align:center;">
+              <div class="card-emoji">⚖️</div>
+              <h3>Hak &amp; Kewajiban</h3>
+              <p>Sebutkan 1 hak dan 1 kewajibanmu di sekolah!</p>
+            </div>
+            <div class="card coral" style="text-align:center;">
+              <div class="card-emoji">🚀</div>
+              <h3>Aksi Nyataku!</h3>
+              <p>Apa yang akan langsung kamu lakukan hari ini?</p>
+            </div>
+          </div>
+
+          <div class="card purple" style="margin-top:16px;text-align:center;">
+            <h3>✋ Janji Bersama: <i>“Aku berjanji membuang sampah pada tempatnya, rajin piket, hemat air &amp; listrik, serta menjaga sekolah tetap hijau!”</i></h3>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 15 / 16</span></div>
+      </section>
+
+      <!-- ============ SLIDE 16: PENUTUP & DAFTAR PUSTAKA ============ -->
+      <section class="slide cover-slide" data-notes="Tutup dengan apresiasi tinggi, doa bersama, dan salam! Ingatkan siswa yang sudah mencapai target bisa ikut kegiatan pengayaan (daftar 5 tindakan + manfaat), sementara yang butuh bimbingan didampingi remedial.">
+        <div class="motif-ribbon"></div>
+        <div class="slide-inner">
+          <div class="cover-card">
+            <div style="font-size:clamp(2.4rem,4.5vw,3.6rem);">🏆🌳🌈✨</div>
+            <h1 class="cover-title" style="font-size:clamp(1.8rem,3.6vw,3rem);">Terima Kasih, Pahlawan Sekolah Hijau!</h1>
+            <p class="slide-sub" style="margin-bottom:10px;">Terus rawat lingkungan, hormati aturan, dan jaga budaya gotong royong setiap hari! 💚</p>
+
+            <div class="card green" style="text-align:left;font-size:0.78rem;margin:10px 0;">
+              <h3 style="font-size:0.95rem;">📚 Daftar Pustaka</h3>
+              <ul style="font-size:0.74rem;gap:3px;">
+                <li>BSKAP (2025). Keputusan Kepala BSKAP No. 046/H/KR/2025 tentang Capaian Pembelajaran. Kemendikdasmen.</li>
+                <li>Fitri, A., dkk. (2023). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD/MI Kelas IV (Edisi Revisi)</i>. Pusat Perbukuan.</li>
+                <li>Kurniawan, D., dkk. (2023). <i>Pendidikan Pancasila untuk SD/MI Kelas IV</i>. Pusat Perbukuan.</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;">
+              <button class="act-btn amber" onclick="firePptConfetti()">🎉 Rayakan!</button>
+              <a href="index.html" target="_blank" class="act-btn">🎮 Main EcoSchool Quest</a>
+              <button class="act-btn blue" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+            </div>
+            <div class="cover-author" style="margin-top:10px;">
+              <b>Nagita Pricilla Rhamadani</b> • PGMI FAI Universitas Muhammadiyah Palangkaraya • 2026
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Alam Lestari, Budaya Terjaga • Kelas IV</span><span>Slide 16 / 16</span></div>
+      </section>
+
+      <div id="deckProgress" class="deck-progress" style="width:6.25%;"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM PRESENTER CONTROLS -->
+  <nav class="deck-controls" aria-label="Kontrol Slide">
+    <button class="ctrl-btn" onclick="prevSlide()" title="Slide Sebelumnya (←)">◀</button>
+    <span id="slideCounter" class="slide-counter">1 / 16</span>
+    <button class="ctrl-btn" onclick="nextSlide()" title="Slide Berikutnya (→)">▶</button>
+    <button class="ctrl-btn" onclick="toggleNotes()" title="Catatan Guru (N)">📝</button>
+    <button class="ctrl-btn" onclick="toggleFull()" title="Layar Penuh (F)">⛶</button>
+    <button class="ctrl-btn" onclick="window.print()" title="Cetak / Simpan PDF">🖨️</button>
+  </nav>
+
+  <!-- SPEAKER NOTES DRAWER -->
+  <aside id="notesDrawer" class="notes-drawer">
+    <h4>📝 Catatan Guru (Ibu Nagita)</h4>
+    <p id="notesText"></p>
+  </aside>
+
+  <canvas id="pptConfetti"></canvas>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const progress = document.getElementById("deckProgress");
+    const notesDrawer = document.getElementById("notesDrawer");
+    const notesText = document.getElementById("notesText");
+    let current = 0;
+
+    function showSlide(i) {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesText.textContent = slides[current].dataset.notes || "";
+    }
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    function toggleNotes() { notesDrawer.classList.toggle("open"); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); nextSlide(); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === "n") toggleNotes();
+      if (e.key.toLowerCase() === "f") toggleFull();
+    });
+
+    // Interactive Quick Quiz on Slide 13
+    function checkQuick(btn, isCorrect) {
+      const parent = btn.closest(".quiz-opts");
+      if (isCorrect) {
+        parent.querySelectorAll(".q-btn").forEach((b) => (b.disabled = true));
+        btn.classList.add("ok");
+        firePptConfetti();
+      } else {
+        btn.classList.add("no");
+        btn.disabled = true;
+      }
+    }
+
+    // 15-Minute Countdown Timer for LKPD Poster (Slide 10)
+    let timerSec = 15 * 60;
+    let timerId = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+    function toggleTimer() {
+      const b = document.getElementById("timerBtn");
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        b.textContent = "Lanjut";
+      } else {
+        b.textContent = "Jeda";
+        timerId = setInterval(() => {
+          if (timerSec > 0) { timerSec--; updateTimerUI(); }
+          else { clearInterval(timerId); timerId = null; b.textContent = "Selesai!"; firePptConfetti(); }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerId); timerId = null;
+      timerSec = 15 * 60; updateTimerUI();
+      document.getElementById("timerBtn").textContent = "Mulai";
+    }
+
+    // Confetti Effect
+    const cc = document.getElementById("pptConfetti");
+    const cctx = cc.getContext("2d");
+    let parts = [];
+    function resizeCC() { cc.width = window.innerWidth; cc.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCC); resizeCC();
+    function firePptConfetti() {
+      const cols = ["#4ade80", "#facc15", "#38bdf8", "#fb7185", "#c084fc", "#fb923c"];
+      for (let i = 0; i < 65; i++) {
+        parts.push({
+          x: cc.width * (0.25 + Math.random() * 0.5), y: cc.height * 0.4,
+          vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 12 - 4,
+          s: 7 + Math.random() * 6, c: cols[i % cols.length], life: 95 + Math.random() * 40
+        });
+      }
+    }
+    (function anim() {
+      cctx.clearRect(0, 0, cc.width, cc.height);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.life--;
+        cctx.globalAlpha = Math.max(0, Math.min(1, p.life / 30));
+        cctx.fillStyle = p.c;
+        cctx.fillRect(p.x, p.y, p.s, p.s * 0.65);
+        if (p.life <= 0) parts.splice(i, 1);
+      }
+      requestAnimationFrame(anim);
+    })();
+
+    showSlide(0);
+  </script>
+</body>
+</html>
