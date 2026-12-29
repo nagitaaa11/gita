@@ -40,6 +40,8 @@ Game petualangan interaktif penuh warna untuk anak SD yang memadukan mata pelaja
 | `content.js` | Data kurikulum ramah anak (IPAS, PKn, 10 soal evaluasi resmi Kelas IV, kisi-kisi indikator, bos, lencana, buku saku). |
 | `game.js` | Engine dunia sekolah 2.5D, **sequencer musik lagu anak 3 trek**, 5 zona mini-game & *confetti*. |
 | `evaluasi-kelas-4.md` | Naskah kisi-kisi, kunci jawaban, bobot, dan pedoman penilaian resmi 10 soal evaluasi. |
+| `presentasi.html` | **Slide Presentasi Interaktif 16 Slide** (buka di browser, ada Timer 15 menit, Kuis Cepat, Catatan Guru, Confetti & Cetak PDF). |
+| `Presentasi-Alam-Lestari-Budaya-Terjaga.pptx` | **File PowerPoint (.pptx) 16 Slide** siap edit & dipaparkan langsung di Microsoft PowerPoint / Google Slides. |
 | `panduan-guru.md` | Tujuan pembelajaran, pemetaan materi IPAS & PKn, serta ide aktivitas kelas. |
 
 ## 🚀 Cara Menjalankan
