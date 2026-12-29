@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EcoSchool Quest — Dunia Sekolah Hijau (IPAS &amp; PKn)</title>
+  <meta name="description" content="Game petualangan penuh warna untuk anak SD belajar pelestarian alam (IPAS) dan tata tertib lingkungan sekolah (Pendidikan Kewarganegaraan)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TITLE / WELCOME SCREEN ================= -->
+  <section id="titleScreen" class="screen">
+    <div class="title-bg" aria-hidden="true">
+      <div class="bg-cloud c1">☁️</div>
+      <div class="bg-cloud c2">☁️</div>
+      <div class="bg-cloud c3">☁️</div>
+      <div class="bg-deco d1">🌳</div>
+      <div class="bg-deco d2">🌻</div>
+      <div class="bg-deco d3">🏫</div>
+      <div class="bg-deco d4">🦋</div>
+      <div class="bg-deco d5">♻️</div>
+    </div>
+
+    <div class="title-card">
+      <div class="title-pill">🌍 IPAS &amp; Pendidikan Kewarganegaraan • Seru &amp; Penuh Warna</div>
+      <h1 class="game-logo">EcoSchool Quest!<br />Dunia Sekolah Hijau</h1>
+      <p class="game-subtitle">
+        Ayo masuk ke dunia sekolah ajaib! Jelajahi halaman, pungut sampah, rawat taman, patuhi tata tertib, dan kalahkan Monster Sampah!
+      </p>
+
+      <div class="setup-grid">
+        <div class="name-box">
+          <label for="playerNameInput">✨ Siapa nama Pahlawan Sekolahmu?</label>
+          <input id="playerNameInput" class="name-input" type="text" maxlength="18" placeholder="Contoh: Gita, Raka, Siti..." autocomplete="off" />
+        </div>
+
+        <div>
+          <div class="avatar-label">🎒 Pilih Karakter Jagoanmu</div>
+          <div id="avatarGrid" class="avatar-grid"></div>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="startGameBtn" class="btn btn-green btn-big">🚀 Mulai Petualangan!</button>
+        <button id="openGuideTitleBtn" class="btn btn-amber">📘 Buku Saku Eco</button>
+      </div>
+
+      <div class="mini-chips">
+        <span class="chip">♻️ Pilah Sampah 3R</span>
+        <span class="chip">🌿 Rawat Taman &amp; Hemat Energi</span>
+        <span class="chip">🤝 Tata Tertib &amp; Pancasila</span>
+        <span class="chip">🏆 Sertifikat Pahlawan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE 2.5D SCHOOL WORLD ================= -->
+  <div id="gameWorld" class="world-wrap hidden">
+    <canvas id="worldCanvas"></canvas>
+
+    <!-- TOP HUD -->
+    <header class="hud-top">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <div id="hudAvatar" class="hud-avatar">👧</div>
+          <div class="hud-name-stack">
+            <span id="hudName" class="hud-player-name">Gita</span>
+            <span id="hudLevel" class="hud-level">Lv.1 • 0 XP</span>
+          </div>
+        </div>
+
+        <div class="hud-pill eco-meter-pill" title="Kebersihan & Kehijauan Sekolah">
+          <span>🌳</span>
+          <div class="eco-bar-wrap">
+            <div id="ecoBarFill" class="eco-bar-fill"></div>
+          </div>
+          <span id="ecoPercent">20%</span>
+        </div>
+
+        <div class="hud-pill stat-pill" title="Bintang terkumpul">
+          <span>⭐</span>
+          <span id="hudStars">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <button id="btnGuide" class="icon-btn" title="Buku Saku Eco" aria-label="Buku Saku Eco">📘</button>
+        <button id="btnBadges" class="icon-btn" title="Koleksi Lencana" aria-label="Koleksi Lencana">🏅</button>
+        <button id="btnSound" class="icon-btn" title="Suara On/Off" aria-label="Suara">🔊</button>
+        <button id="btnHome" class="icon-btn" title="Kembali ke Menu Awal" aria-label="Menu Awal">🏠</button>
+      </div>
+    </header>
+
+    <!-- FLOATING HINT BAR -->
+    <div id="worldHint" class="world-hint">
+      🚶 Jalan pakai <b>Panah / WASD</b> atau <b>klik halaman</b> • Pungut sampah &amp; masuk ke 4 Zona Seru!
+    </div>
+
+    <!-- PROXIMITY ACTION BUTTON -->
+    <button id="enterZoneBtn" class="btn btn-amber enter-prompt hidden">
+      🚪 Masuk Zona!
+    </button>
+
+    <!-- BOTTOM HUD: QUICK ZONE DOCK + TOUCH D-PAD -->
+    <footer class="hud-bottom">
+      <nav class="zone-dock" aria-label="Pintasan Zona Permainan">
+        <button class="zone-chip z1" data-zone="z1">♻️ <span class="label-text">Bank Sampah</span> <span id="mark-z1"></span></button>
+        <button class="zone-chip z2" data-zone="z2">🌿 <span class="label-text">Taman &amp; Energi</span> <span id="mark-z2"></span></button>
+        <button class="zone-chip z3" data-zone="z3">🚦 <span class="label-text">Tata Tertib</span> <span id="mark-z3"></span></button>
+        <button class="zone-chip z4" data-zone="z4">⚡ <span class="label-text">Festival Bos</span> <span id="mark-z4"></span></button>
+      </nav>
+
+      <div class="dpad" aria-label="Kontrol Arah">
+        <button class="dpad-btn dpad-up" data-dir="up" aria-label="Atas">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left" aria-label="Kiri">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down" aria-label="Bawah">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right" aria-label="Kanan">▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL OVERLAY ================= -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <!-- ================= TOAST & CONFETTI ================= -->
+  <div id="toastBox" class="toast hidden"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="content.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
